@@ -1,0 +1,131 @@
+<Window x:Class="PoE2Planner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PoE 2 League Start Planner"
+        Height="720" Width="1040"
+        Background="#131316"
+        Foreground="#E6E6E6"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="MainTabControl" Grid.Row="0">
+
+            <TabItem Header="Build Browser">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="48" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="170" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Class:"
+                                   Width="60"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="ClassFilterComboBox"
+                                  Width="150"
+                                  Margin="0,0,14,0" />
+
+                        <TextBlock Text="Complexity:"
+                                   Width="90"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="ComplexityFilterComboBox"
+                                  Width="150"
+                                  Margin="0,0,14,0" />
+
+                        <TextBlock Text="Budget:"
+                                   Width="65"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="BudgetFilterComboBox"
+                                  Width="130"
+                                  Margin="0,0,14,0" />
+
+                        <Button x:Name="ApplyFiltersButton"
+                                Content="Apply filters"
+                                Width="130"
+                                Click="ApplyFiltersButton_Click" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="FilterSummaryTextBlock"
+                               Grid.Row="1"
+                               Text="Showing all builds."
+                               VerticalAlignment="Center"
+                               Opacity="0.7" />
+
+                    <DataGrid x:Name="BuildsDataGrid"
+                              Grid.Row="2"
+                              IsReadOnly="True"
+                              SelectionChanged="BuildsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200" />
+                            <DataGridTextColumn Header="Class" Binding="{Binding Class}" Width="110" />
+                            <DataGridTextColumn Header="Playstyle" Binding="{Binding Playstyle}" Width="130" />
+                            <DataGridTextColumn Header="Complexity" Binding="{Binding Complexity}" Width="130" />
+                            <DataGridTextColumn Header="Budget" Binding="{Binding Budget}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock x:Name="BuildDetailsTextBlock"
+                               Grid.Row="3"
+                               Text="Select a build to see the key gems and notes."
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"
+                               FontSize="13" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Leveling Checklist">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="48" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Build:"
+                                   Width="60"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="ChecklistBuildComboBox"
+                                  Width="280"
+                                  Margin="0,0,14,0"
+                                  SelectionChanged="ChecklistBuildComboBox_SelectionChanged" />
+                        <Button x:Name="LoadChecklistButton"
+                                Content="Load checklist"
+                                Width="140"
+                                Click="LoadChecklistButton_Click" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="ChecklistSummaryTextBlock"
+                               Grid.Row="1"
+                               Text="Select a build to load the checklist."
+                               VerticalAlignment="Center"
+                               Opacity="0.7" />
+
+                    <DataGrid x:Name="ChecklistDataGrid"
+                              Grid.Row="2"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Act" Binding="{Binding Act}" Width="90" />
+                            <DataGridTextColumn Header="Step" Binding="{Binding Step}" Width="430" />
+                            <DataGridTextColumn Header="Gems" Binding="{Binding Gems}" Width="250" />
+                            <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <TextBlock Grid.Row="1"
+                   Text="Read-only planner · focus on league start, not endgame"
+                   Opacity="0.6" />
+    </Grid>
+</Window>

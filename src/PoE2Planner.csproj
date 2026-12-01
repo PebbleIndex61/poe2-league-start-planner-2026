@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PoE2Planner</RootNamespace>
+    <AssemblyName>PoE2Planner</AssemblyName>
+    <Authors>PoE2Planner Contributors</Authors>
+    <Company>PoE2Planner Contributors</Company>
+    <Version>1.0.0</Version>
+    <Description>Read-only league start planner for Path of Exile 2: build browser and leveling checklist.</Description>
+  </PropertyGroup>
+
+</Project>
